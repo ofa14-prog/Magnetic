@@ -11,7 +11,7 @@ Phase 6: CLI
 ## Tasks
 
 ### Task 1: Project scaffold (package.json, tsconfig.json, vitest.config.ts)
-Status: PENDING
+Status: COMPLETE (commits f06e9e0..b039472, review APPROVED)
 
 ### Task 2: Core layer (src/core/types.ts, errors.ts, events.ts, logger.ts)
 Status: PENDING
