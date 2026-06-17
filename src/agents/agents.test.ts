@@ -4,7 +4,7 @@ import { ReviewerAgent } from './reviewer.js'
 import { SecurityAgent } from './security.js'
 import { TesterAgent } from './tester.js'
 import { AgentRegistry } from './registry.js'
-import { ConfigError } from '../core/errors.js'
+import { ConfigError, AgentError } from '../core/errors.js'
 import type { LLMProvider } from '../providers/base.js'
 import type { Task } from '../core/types.js'
 
@@ -58,6 +58,18 @@ describe('CoderAgent', () => {
     expect(result.success).toBe(true)
     expect(result.output).toBe('mock output')
     expect(result.tokensUsed).toBe(5)
+  })
+
+  it('throws AgentError if execute called while busy', async () => {
+    const provider = mockProvider()
+    // Make complete never resolve so agent stays busy
+    ;(provider.complete as ReturnType<typeof vi.fn>).mockReturnValue(new Promise(() => {}))
+    const agent = new CoderAgent(provider)
+    const task = makeTask('code_gen')
+    // Start first execution (will hang)
+    agent.execute(task).catch(() => {})
+    // Second execution should throw immediately
+    await expect(agent.execute(task)).rejects.toBeInstanceOf(AgentError)
   })
 })
 
