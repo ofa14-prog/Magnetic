@@ -14,7 +14,7 @@ Phase 6: CLI
 Status: COMPLETE (commits f06e9e0..b039472, review APPROVED)
 
 ### Task 2: Core layer (src/core/types.ts, errors.ts, events.ts, logger.ts)
-Status: PENDING
+Status: COMPLETE (commits bef90c5..f3524df, review APPROVED, 11/11 tests)
 
 ### Task 3: Provider layer (src/providers/base.ts, claude.ts, openai.ts, ollama.ts, registry.ts)
 Status: PENDING
