@@ -23,7 +23,7 @@ Status: COMPLETE (commits adb80fb..b34cd5d, review APPROVED, 6/6 tests)
 Status: COMPLETE (commits c5f92c2..23de395, review APPROVED, 14/14 tests)
 
 ### Task 5: Swarm orchestration (src/swarm/message-bus.ts, task-queue.ts, swarm-manager.ts, context.ts)
-Status: PENDING
+Status: COMPLETE (commits cf1f3fd..a6be416, review APPROVED, 11/11 tests)
 
 ### Task 6: Task routing (src/routing/capability-matcher.ts, strategies/*, task-router.ts)
 Status: PENDING
