@@ -1,0 +1,36 @@
+{
+  "name": "magnetic",
+  "version": "0.1.0",
+  "description": "Enterprise AI agent orchestration platform",
+  "type": "module",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "magnetic": "./bin/magnetic.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/cli/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/cli/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "openai": "^4.77.0",
+    "ollama": "^0.5.13",
+    "commander": "^12.1.0",
+    "zod": "^3.24.1",
+    "winston": "^3.17.0",
+    "better-sqlite3": "^11.7.0",
+    "eventemitter2": "^6.4.9",
+    "chalk": "^5.4.1",
+    "cli-table3": "^0.6.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8",
+    "@types/node": "^22.10.7",
+    "@types/better-sqlite3": "^7.6.12",
+    "tsx": "^4.19.2"
+  }
+}
