@@ -1,0 +1,35 @@
+# Magnetic — SDD Progress Ledger
+
+## Plan
+Phase 1: Foundation + Provider layer
+Phase 2: Agent system
+Phase 3: Swarm orchestration
+Phase 4: Task routing
+Phase 5: Self-learning memory
+Phase 6: CLI
+
+## Tasks
+
+### Task 1: Project scaffold (package.json, tsconfig.json, vitest.config.ts)
+Status: PENDING
+
+### Task 2: Core layer (src/core/types.ts, errors.ts, events.ts, logger.ts)
+Status: PENDING
+
+### Task 3: Provider layer (src/providers/base.ts, claude.ts, openai.ts, ollama.ts, registry.ts)
+Status: PENDING
+
+### Task 4: Agent system (src/agents/base.ts, coder.ts, reviewer.ts, security.ts, tester.ts, registry.ts)
+Status: PENDING
+
+### Task 5: Swarm orchestration (src/swarm/message-bus.ts, task-queue.ts, swarm-manager.ts, context.ts)
+Status: PENDING
+
+### Task 6: Task routing (src/routing/capability-matcher.ts, strategies/*, task-router.ts)
+Status: PENDING
+
+### Task 7: Self-learning memory (src/memory/schema.ts, outcome-tracker.ts, pattern-extractor.ts, learning-loop.ts, repos/*)
+Status: PENDING
+
+### Task 8: CLI (src/cli/index.ts, commands/*, formatters.ts, bin/magnetic.ts)
+Status: PENDING
