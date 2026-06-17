@@ -38,14 +38,16 @@ export class MagneticEventBus extends EventEmitter2 {
     event: K,
     listener: (payload: MagneticEventMap[K]) => void,
   ): this {
-    return super.on(event as string, listener as (...args: unknown[]) => void)
+    super.on(event as string, listener as (...args: unknown[]) => void)
+    return this
   }
 
   once<K extends keyof MagneticEventMap>(
     event: K,
     listener: (payload: MagneticEventMap[K]) => void,
   ): this {
-    return super.once(event as string, listener as (...args: unknown[]) => void)
+    super.once(event as string, listener as (...args: unknown[]) => void)
+    return this
   }
 }
 
