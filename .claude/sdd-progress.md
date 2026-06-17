@@ -20,7 +20,7 @@ Status: COMPLETE (commits bef90c5..f3524df, review APPROVED, 11/11 tests)
 Status: COMPLETE (commits adb80fb..b34cd5d, review APPROVED, 6/6 tests)
 
 ### Task 4: Agent system (src/agents/base.ts, coder.ts, reviewer.ts, security.ts, tester.ts, registry.ts)
-Status: PENDING
+Status: COMPLETE (commits c5f92c2..23de395, review APPROVED, 14/14 tests)
 
 ### Task 5: Swarm orchestration (src/swarm/message-bus.ts, task-queue.ts, swarm-manager.ts, context.ts)
 Status: PENDING
