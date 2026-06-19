@@ -59,7 +59,7 @@ export function makeSwarmCommand(): Command {
         id: swarmId,
         name: 'cli-swarm',
         agents: [],
-        routingStrategy: 'best_fit',
+        routingStrategy: (opts.strategy as 'best_fit' | 'round_robin' | 'cost_optimized') ?? 'best_fit',
         maxConcurrentTasks: types.length,
         timeoutMs: 120_000,
       }, globalAgentRegistry)
@@ -76,7 +76,14 @@ export function makeSwarmCommand(): Command {
       manager.submitTask(task)
       console.log(fmt.info(`Task ${task.id.slice(0, 8)} queued`))
 
-      const result = await manager.processNext()
+      let result
+      try {
+        result = await manager.processNext()
+      } catch (err) {
+        manager.stop()
+        console.error(fmt.error(`Swarm error: ${err instanceof Error ? err.message : String(err)}`))
+        process.exit(1)
+      }
       manager.stop()
 
       if (!result) {

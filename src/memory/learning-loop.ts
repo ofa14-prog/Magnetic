@@ -34,13 +34,17 @@ export class LearningLoop {
     logger.info('Learning loop stopped')
   }
 
-  async runCycle(): Promise<void> {
+  runCycle(): void {
     logger.debug('Learning cycle started')
-    const patterns = this.extractor.extractAll(this.config.agentTaskPairs)
-    if (patterns.length > 0) {
-      const allPatterns = this.patternRepo.findAll()
-      this.router.updatePatterns(allPatterns)
-      logger.info(`Learning cycle: ${patterns.length} patterns updated`)
+    try {
+      const patterns = this.extractor.extractAll(this.config.agentTaskPairs)
+      if (patterns.length > 0) {
+        const allPatterns = this.patternRepo.findAll()
+        this.router.updatePatterns(allPatterns)
+        logger.info(`Learning cycle: ${patterns.length} patterns updated`)
+      }
+    } catch (err) {
+      logger.error('Learning cycle failed', { err })
     }
   }
 

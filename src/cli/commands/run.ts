@@ -61,7 +61,13 @@ export function makeRunCommand(): Command {
 
       console.log(fmt.info(`Routing to ${agent.type} (${agent.id.slice(0, 8)})`))
 
-      const result = await agent.execute(task)
+      let result
+      try {
+        result = await agent.execute(task)
+      } catch (err) {
+        console.error(fmt.error(`Agent error: ${err instanceof Error ? err.message : String(err)}`))
+        process.exit(1)
+      }
 
       if (result.success) {
         console.log(fmt.success(`Done  tokens=${result.tokensUsed}  duration=${result.durationMs}ms`))
